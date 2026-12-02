@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Online Rental Management{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <i class="fa-solid fa-house"></i>
+            RentEase
+        </a>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if session.get('user_id') %}
+                {% if session.get('role') == 'customer' %}
+                    <a href="{{ url_for('properties') }}">Properties</a>
+                    <a href="{{ url_for('my_requests') }}">My Requests</a>
+                {% elif session.get('role') == 'owner' %}
+                    <a href="{{ url_for('owner_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('owner_properties') }}">My Properties</a>
+                    <a href="{{ url_for('owner_requests') }}">Rental Requests</a>
+                {% elif session.get('role') == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+                {% endif %}
+
+                <span class="welcome-text">
+                    Hi, {{ session.get('name') }}
+                </span>
+
+                <a href="{{ url_for('logout') }}" class="nav-button">
+                    Logout
+                </a>
+
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-button">
+                    Register
+                </a>
+            {% endif %}
+        </nav>
+
+    </div>
+</header>
+
+<main class="container main-content">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 RentEase | Online Rental Management System</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

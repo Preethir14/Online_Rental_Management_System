@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+
+    <h2>Rental Requests</h2>
+    <p class="text-muted">Manage rental applications received for your properties.</p>
+
+    {% if requests %}
+
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Property</th>
+                    <th>Customer</th>
+                    <th>Contact</th>
+                    <th>Move-in Date</th>
+                    <th>Duration</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>
+                        <strong>{{ req.title }}</strong><br>
+                        <small>{{ req.location }}</small>
+                    </td>
+
+                    <td>{{ req.customer_name }}</td>
+
+                    <td>
+                        {{ req.customer_email }}<br>
+                        {{ req.customer_phone or "Not provided" }}
+                    </td>
+
+                    <td>{{ req.move_in_date }}</td>
+
+                    <td>{{ req.duration_months }} months</td>
+
+                    <td>{{ req.message or "No message" }}</td>
+
+                    <td>
+                        {% if req.status == 'Approved' %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif req.status == 'Rejected' %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if req.status == 'Pending' %}
+                            <form method="POST"
+                                  action="{{ url_for('update_rental_request', request_id=req.id) }}"
+                                  class="d-flex flex-column gap-2">
+
+                                <button type="submit"
+                                        name="action"
+                                        value="approve"
+                                        class="btn btn-success btn-sm">
+                                    Approve
+                                </button>
+
+                                <button type="submit"
+                                        name="action"
+                                        value="reject"
+                                        class="btn btn-danger btn-sm">
+                                    Reject
+                                </button>
+
+                            </form>
+                        {% else %}
+                            <span class="text-muted">No action available</span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="card shadow-sm p-5 text-center mt-4">
+        <h4>No Rental Requests Found</h4>
+        <p class="text-muted">
+            You have not received any rental applications yet.
+        </p>
+    </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

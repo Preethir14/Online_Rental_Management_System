@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS rental_db;
+USE rental_db;

@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+
+    <h2>Manage Rental Requests</h2>
+    <p class="text-muted">Monitor all rental applications submitted by customers.</p>
+
+    {% if requests %}
+
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Property</th>
+                    <th>Customer</th>
+                    <th>Owner</th>
+                    <th>Move-in Date</th>
+                    <th>Duration</th>
+                    <th>Requested On</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.id }}</td>
+
+                    <td>
+                        <strong>{{ req.title }}</strong><br>
+                        <small>{{ req.location }}</small>
+                    </td>
+
+                    <td>
+                        {{ req.customer_name }}<br>
+                        <small>{{ req.customer_email }}</small>
+                    </td>
+
+                    <td>
+                        {{ req.owner_name }}<br>
+                        <small>{{ req.owner_email }}</small>
+                    </td>
+
+                    <td>{{ req.move_in_date }}</td>
+
+                    <td>{{ req.duration_months }} months</td>
+
+                    <td>{{ req.requested_at }}</td>
+
+                    <td>
+                        {% if req.status == 'Approved' %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif req.status == 'Rejected' %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="card shadow-sm p-5 text-center mt-4">
+        <h4>No Rental Requests Found</h4>
+        <p class="text-muted">Customer rental applications will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}
+ye

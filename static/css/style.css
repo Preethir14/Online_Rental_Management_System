@@ -1,0 +1,406 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F4F7FC;
+    color: #26344D;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Navigation */
+
+.navbar {
+    background: #202D49;
+    padding: 18px 0;
+    color: white;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo i {
+    color: #67A4FF;
+    margin-right: 8px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #80B4FF;
+}
+
+.welcome-text {
+    color: #DCE7F8;
+    font-size: 14px;
+}
+
+.nav-button {
+    background: #347FE5;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+/* Main content */
+
+.main-content {
+    min-height: 75vh;
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #347FE5;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #2366C5;
+}
+
+.btn-secondary {
+    background: #202D49;
+}
+
+/* Cards */
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+/* Forms */
+
+.form-container {
+    max-width: 480px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D5DDEA;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Alerts */
+
+.alert {
+    padding: 13px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #D9F5E5;
+    color: #176B3A;
+}
+
+.alert-danger {
+    background: #FCE0E0;
+    color: #A12626;
+}
+
+.alert-warning {
+    background: #FFF1CC;
+    color: #805B00;
+}
+
+/* Footer */
+
+.footer {
+    background: #202D49;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .nav-content {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+
+/* Homepage */
+
+.hero {
+    background: linear-gradient(120deg, #202D49, #347FE5);
+    color: white;
+    padding: 85px 40px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    margin-bottom: 28px;
+    color: #E5EEFF;
+}
+
+.section-heading {
+    margin: 40px 0 25px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #69758A;
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.property-card img,
+.property-placeholder {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.property-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF1FC;
+    color: #347FE5;
+    font-size: 55px;
+}
+
+.property-info {
+    padding: 20px;
+}
+
+.property-info h3 {
+    margin-bottom: 12px;
+}
+
+.property-info p {
+    color: #69758A;
+    margin-bottom: 15px;
+}
+
+.property-info .rent {
+    color: #347FE5;
+    margin: 15px 0;
+}
+
+.empty-message {
+    padding: 25px;
+    color: #69758A;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+}
+
+/* Dashboard */
+
+.dashboard-header {
+    margin: 20px 0 30px;
+}
+
+.dashboard-header h1 {
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #69758A;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.dashboard-card i {
+    font-size: 35px;
+    color: #347FE5;
+    margin-bottom: 18px;
+}
+
+.dashboard-card h3 {
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #69758A;
+    margin-bottom: 20px;
+}
+
+/* Property management */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.page-header p {
+    color: #69758A;
+    margin-top: 8px;
+}
+
+.property-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.property-actions form {
+    flex: 1;
+}
+
+.property-actions .btn {
+    width: 100%;
+    text-align: center;
+}
+
+.btn-danger {
+    background: #DC4545;
+}
+
+.btn-danger:hover {
+    background: #B92E2E;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-available {
+    background: #D9F5E5;
+    color: #176B3A;
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .property-actions {
+        flex-direction: column;
+    }
+}

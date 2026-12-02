@@ -1,0 +1,110 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <a href="{{ url_for('properties') }}" class="btn btn-outline-secondary mb-3">
+        ← Back to Properties
+    </a>
+
+    <div class="row g-4">
+
+        <!-- Property Image -->
+        <div class="col-md-7">
+            {% if property.image %}
+                <img src="{{ url_for('static', filename='uploads/' + property.image) }}"
+                     class="img-fluid rounded shadow-sm w-100"
+                     style="max-height: 430px; object-fit: cover;"
+                     alt="{{ property.title }}">
+            {% else %}
+                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                     style="height: 300px;">
+                    <p class="text-muted">No image available</p>
+                </div>
+            {% endif %}
+
+            <h3 class="mt-4">{{ property.title }}</h3>
+            <p class="text-muted">📍 {{ property.location }}</p>
+
+            <h4 class="text-primary">
+                ₹{{ property.rent }} <small class="text-muted">/ month</small>
+            </h4>
+
+            <hr>
+
+            <h5>Property Details</h5>
+            <p><strong>Type:</strong> {{ property.property_type }}</p>
+            <p><strong>Bedrooms:</strong> {{ property.bedrooms or "Not specified" }}</p>
+            <p><strong>Availability:</strong> {{ property.availability }}</p>
+
+            <h5 class="mt-3">Description</h5>
+            <p>{{ property.description or "No description provided." }}</p>
+
+            <hr>
+
+            <h5>Owner Information</h5>
+            <p><strong>Name:</strong> {{ property.owner_name }}</p>
+            <p><strong>Email:</strong> {{ property.owner_email }}</p>
+            <p><strong>Phone:</strong> {{ property.owner_phone or "Not provided" }}</p>
+        </div>
+
+        <!-- Rental Request Form -->
+        <div class="col-md-5">
+            <div class="card shadow-sm p-4">
+                <h4 class="mb-3">Send Rental Request</h4>
+
+                {% if session.get('role') == 'customer' %}
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label">Move-in Date</label>
+                            <input type="date"
+                                   name="move_in_date"
+                                   class="form-control"
+                                   min="{{ today }}"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Rental Duration (Months)</label>
+                            <input type="number"
+                                   name="duration_months"
+                                   class="form-control"
+                                   min="1"
+                                   placeholder="Enter number of months"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Message to Owner</label>
+                            <textarea name="message"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Write a message to the owner"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Submit Rental Request
+                        </button>
+
+                    </form>
+
+                {% elif not session.get('user_id') %}
+                    <p>Please log in as a customer to request this property.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary w-100">
+                        Login
+                    </a>
+
+                {% else %}
+                    <p class="text-muted">
+                        Only customer accounts can send rental requests.
+                    </p>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

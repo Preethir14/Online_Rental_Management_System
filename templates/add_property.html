@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Property | RentEase{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Add New Property</h2>
+
+    <form method="POST"
+          action="{{ url_for('add_property') }}"
+          enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Property Title</label>
+            <input type="text" name="title"
+                   placeholder="Example: Luxury 3 BHK Apartment"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Property Type</label>
+            <select name="property_type" required>
+                <option value="">Select property type</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+                <option value="Independent House">Independent House</option>
+                <option value="Studio">Studio</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Enter property location" required>
+        </div>
+
+        <div class="form-group">
+            <label>Monthly Rent (₹)</label>
+            <input type="number" name="rent"
+                   min="1" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Bedrooms</label>
+            <input type="number" name="bedrooms" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Property Description</label>
+            <textarea name="description"
+                      placeholder="Describe the property..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Property Image</label>
+            <input type="file" name="image"
+                   accept=".jpg,.jpeg,.png,.webp">
+            <small>Allowed formats: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB.</small>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%">
+            Add Property
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}
